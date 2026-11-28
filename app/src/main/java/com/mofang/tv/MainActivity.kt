@@ -31,6 +31,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var content: LinearLayout
     private lateinit var status: TextView
     private lateinit var grid: RecyclerView
+    private lateinit var siteRow: LinearLayout
+    private lateinit var categoryRow: LinearLayout
     private val sites = mutableListOf<TvSite>()
     private val movies = mutableListOf<Movie>()
     private lateinit var adapter: MovieAdapter
@@ -133,9 +135,36 @@ class MainActivity : AppCompatActivity() {
 
     private fun showSites() {
         content.removeAllViews()
-        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        sites.forEach { site -> row.addView(actionButton(site.name) { selectSite(site) }) }
-        content.addView(row)
+
+        // Keep the source selector visible and independent from category navigation.
+        siteRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        sites.forEach { site ->
+            siteRow.addView(actionButton(site.name) { selectSite(site) },
+                LinearLayout.LayoutParams(-2, dp(52)).apply {
+                    rightMargin = dp(8)
+                })
+        }
+        val siteScroll = android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            isFillViewport = false
+            addView(siteRow)
+        }
+        content.addView(siteScroll, LinearLayout.LayoutParams(-1, dp(62)))
+
+        // Categories have their own row; loading them must never replace source buttons.
+        categoryRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val categoryScroll = android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(categoryRow)
+        }
+        content.addView(categoryScroll, LinearLayout.LayoutParams(-1, dp(58)))
+
         grid = RecyclerView(this).apply {
             layoutManager = GridLayoutManager(this@MainActivity, 5)
             isFocusable = false
@@ -164,11 +193,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showCategories(categories: List<TvCategory>) {
-        val row = content.getChildAt(0) as? LinearLayout ?: return
-        row.removeAllViews()
-        row.addView(actionButton("推荐") { loadCategory("") })
+        if (!::categoryRow.isInitialized) return
+        categoryRow.removeAllViews()
+        categoryRow.addView(actionButton("推荐") { loadCategory("") })
         categories.forEach { category ->
-            row.addView(actionButton(category.name) { loadCategory(category.id) })
+            categoryRow.addView(actionButton(category.name) { loadCategory(category.id) })
         }
     }
 
