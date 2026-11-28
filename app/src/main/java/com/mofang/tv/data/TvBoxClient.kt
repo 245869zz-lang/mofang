@@ -13,8 +13,18 @@ class TvBoxClient {
         val result = mutableListOf<TvSite>()
         for (i in 0 until array.length()) {
             val item = array.optJSONObject(i) ?: continue
-            val api = item.optString("api")
-            if (api.isNotBlank()) result += TvSite(item.optString("key", api), item.optString("name", "影视站点"), api)
+            val api = item.optString("api").trim()
+            // This first version supports direct HTTP(S) CMS APIs only.
+            // Entries such as csp_NewDouBanGuard are Spider/plugin classes, not URLs.
+            val isHttpApi = api.startsWith("http://", ignoreCase = true) ||
+                api.startsWith("https://", ignoreCase = true)
+            if (isHttpApi) {
+                result += TvSite(
+                    item.optString("key", api),
+                    item.optString("name", "影视站点"),
+                    api
+                )
+            }
         }
         return result
     }
