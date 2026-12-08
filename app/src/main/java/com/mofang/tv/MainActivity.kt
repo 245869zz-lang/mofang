@@ -27,7 +27,7 @@ import java.util.concurrent.Executors
 class MainActivity : AppCompatActivity() {
     private val client = TvBoxClient()
     private val io = Executors.newSingleThreadExecutor()
-    private val prefs by lazy { getSharedPreferences("miraplay", MODE_PRIVATE) }
+    private val prefs by lazy { getSharedPreferences("avboxtv", MODE_PRIVATE) }
     private lateinit var content: LinearLayout
     private lateinit var status: TextView
     private lateinit var grid: RecyclerView
@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity() {
         }
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         val brand = TextView(this).apply {
-            text = "MiraPlay"
+            text = "AVBox"
             textSize = 28f
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
@@ -80,7 +80,7 @@ class MainActivity : AppCompatActivity() {
     private fun showWelcome() {
         content.removeAllViews()
         val message = TextView(this).apply {
-            text = "欢迎使用 MiraPlay TV\n\n添加你自己的 TVBox JSON 接口，即可浏览影视内容。\n点击右上角「影视源」添加接口地址。"
+            text = "欢迎使用 AVBox TV\n\n添加你自己的 TVBox JSON 接口，即可浏览影视内容。\n点击右上角「影视源」添加接口地址。"
             textSize = 22f
             setTextColor(Color.WHITE)
             setPadding(dp(20), dp(35), dp(20), dp(30))
