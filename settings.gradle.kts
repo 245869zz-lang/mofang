@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "MiraPlayTV"
+rootProject.name = "AVBoxTV"
 include(":app")
