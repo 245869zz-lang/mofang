@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Button
@@ -167,7 +168,10 @@ class MainActivity : AppCompatActivity() {
 
         grid = RecyclerView(this).apply {
             layoutManager = GridLayoutManager(this@MainActivity, 5)
-            isFocusable = false
+            isFocusable = true
+            isFocusableInTouchMode = true
+            descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+            setHasFixedSize(true)
         }
         content.addView(grid, LinearLayout.LayoutParams(-1, dp(540)))
         grid.adapter = adapter
@@ -185,6 +189,10 @@ class MainActivity : AppCompatActivity() {
                     showCategories(categories)
                     showMovies(list)
                     status.text = site.name + " · " + list.size + " 部影片"
+                    grid.post {
+                        if (movies.isNotEmpty()) grid.findViewHolderForAdapterPosition(0)?.itemView?.requestFocus()
+                        else categoryRow.getChildAt(0)?.requestFocus()
+                    }
                 }
             } catch (e: Exception) {
                 runOnUiThread { status.text = "站点加载失败：" + e.message }
@@ -293,10 +301,22 @@ class MainActivity : AppCompatActivity() {
         isAllCaps = false
         textSize = 15f
         setTextColor(Color.WHITE)
-        setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(37, 39, 58)))
-        setOnClickListener { action() }
         isFocusable = true
+        isFocusableInTouchMode = true
         setPadding(dp(10), 0, dp(10), 0)
+        background = android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = dp(8).toFloat()
+            setColor(Color.rgb(37, 39, 58))
+        }
+        setOnFocusChangeListener { view, focused ->
+            view.background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(8).toFloat()
+                setColor(if (focused) Color.rgb(0, 145, 255) else Color.rgb(37, 39, 58))
+            }
+            view.scaleX = if (focused) 1.04f else 1f
+            view.scaleY = if (focused) 1.04f else 1f
+        }
+        setOnClickListener { action() }
     }
 
     private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
@@ -318,9 +338,20 @@ class MainActivity : AppCompatActivity() {
                 textSize = 16f
                 gravity = Gravity.CENTER
                 setPadding(10, 12, 10, 12)
-                setBackgroundColor(Color.rgb(25, 27, 42))
                 isFocusable = true
                 isFocusableInTouchMode = true
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = (parent.resources.displayMetrics.density * 8).toInt().toFloat()
+                    setColor(Color.rgb(25, 27, 42))
+                }
+                setOnFocusChangeListener { view, focused ->
+                    view.background = android.graphics.drawable.GradientDrawable().apply {
+                        cornerRadius = (parent.resources.displayMetrics.density * 8).toInt().toFloat()
+                        setColor(if (focused) Color.rgb(0, 145, 255) else Color.rgb(25, 27, 42))
+                    }
+                    view.scaleX = if (focused) 1.04f else 1f
+                    view.scaleY = if (focused) 1.04f else 1f
+                }
                 layoutParams = ViewGroup.MarginLayoutParams(-1, 150).apply { setMargins(6, 6, 6, 6) }
             }
             return Holder(view)
