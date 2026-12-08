@@ -1,6 +1,6 @@
-# MiraPlay TV
+# AVBox TV
 
-MiraPlay 风格 Android TV 播放器，使用 Kotlin 原生开发，影视源采用用户自行添加的 TVBox JSON 接口。
+AVBox 风格 Android TV 播放器，使用 Kotlin 原生开发，影视源采用用户自行添加的 TVBox JSON 接口。
 
 ## 当前功能
 - Android TV / 电视盒子优先的深色界面与遥控器焦点操作
@@ -11,7 +11,7 @@ MiraPlay 风格 Android TV 播放器，使用 Kotlin 原生开发，影视源采
 - GitHub Actions 自动构建 Debug APK
 
 ## 构建
-在 GitHub 仓库的 **Actions** 页面运行 **Build Android APK**，成功后从运行记录的 Artifacts 下载 `MiraPlay-TV-debug`。
+在 GitHub 仓库的 **Actions** 页面运行 **Build Android APK**，成功后从运行记录的 Artifacts 下载 `AVBox-TV-debug`。
 
 也可以用 Android Studio 打开仓库根目录后运行 `assembleDebug`。
 
